@@ -144,13 +144,32 @@ button.is-release { animation: springBack 0.42s var(--syncle-ease); }
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: none; }
 }
-.anim-screen { animation: screenIn 0.34s var(--syncle-ease) both; }
+.anim-screen { animation: screenIn 0.2s var(--syncle-ease) both; }
 
 @keyframes itemIn {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: none; }
 }
-.anim-item { animation: itemIn 0.4s var(--syncle-ease) both; }
+.anim-item { animation: itemIn 0.24s var(--syncle-ease) both; }
+
+/* リンクも、押した瞬間に沈ませる（ボタンと同じ手応え）。画面が届くまでの「押せた？」をなくす */
+a { -webkit-tap-highlight-color: transparent; }
+a:active { transform: scale(0.97); opacity: 0.8; transition: transform 0.08s ease, opacity 0.08s ease; }
+
+/* 画面の移動中に、上を走る線 */
+@keyframes navProgress {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(-25%); }
+  100% { transform: translateX(-6%); }
+}
+.nav-progress { animation: navProgress 2.4s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+
+/* 中身が届くまでの枠 */
+@keyframes skeleton {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+.skeleton { background: #EFEAE0; animation: skeleton 1.2s ease-in-out infinite; }
 
 @keyframes sheetUp {
   from { transform: translateY(100%); }

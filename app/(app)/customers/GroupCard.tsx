@@ -23,7 +23,7 @@ export function GroupCard({ group, index }: { group: CompanyGroupRow; index: num
       style={{
         borderRadius: index % 2 ? "13px 26px 13px 26px" : "26px 13px 26px 13px",
         border: `2px solid ${group.record_count > 1 ? C.purple : C.line}`,
-        animationDelay: `${Math.min(index, 12) * 40}ms`,
+        animationDelay: `${Math.min(index, 6) * 18}ms`,
       }}
     >
       <div className="flex items-start gap-3">

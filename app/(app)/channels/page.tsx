@@ -267,7 +267,7 @@ function ChannelLink({
       style={{
         borderRadius: index % 2 ? "13px 26px 13px 26px" : "26px 13px 26px 13px",
         border: `2px solid ${C.line}`,
-        animationDelay: `${Math.min(index, 10) * 40}ms`,
+        animationDelay: `${Math.min(index, 6) * 18}ms`,
       }}
     >
       <ShapeIcon shape={art.shape as ShapeKey} color={art.color as ColorKey} size={44} />

@@ -230,7 +230,7 @@ export function TaskCard({
         background: paper(task.priority),
         borderRadius: index % 2 ? "13px 26px 13px 26px" : "26px 13px 26px 13px",
         border: `2px solid ${late ? C.red : C.line}`,
-        animationDelay: `${Math.min(index, 10) * 40}ms`,
+        animationDelay: `${Math.min(index, 6) * 18}ms`,
       }}
     >
       <div className="flex items-start gap-2.5 p-3.5">
@@ -397,7 +397,7 @@ function TodoCard({ todo, index }: { todo: TodoRow; index: number }) {
         background: paper(todo.priority),
         borderRadius: index % 2 ? "11px 22px 11px 22px" : "22px 11px 22px 11px",
         border: `2px solid ${C.line}`,
-        animationDelay: `${Math.min(index, 10) * 40}ms`,
+        animationDelay: `${Math.min(index, 6) * 18}ms`,
       }}
     >
       <button

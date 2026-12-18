@@ -36,7 +36,7 @@ export function ContactList({
             style={{
               borderRadius: i % 2 ? "13px 26px 13px 26px" : "26px 13px 26px 13px",
               border: `2px solid ${primary ? C.yellow : C.line}`,
-              animationDelay: `${Math.min(i, 10) * 40}ms`,
+              animationDelay: `${Math.min(i, 6) * 18}ms`,
             }}
           >
             <div className="flex items-start gap-3">

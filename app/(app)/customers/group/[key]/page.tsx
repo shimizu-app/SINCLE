@@ -103,7 +103,7 @@ export default async function CompanyGroupPage({ params }: { params: Promise<{ k
                 style={{
                   borderRadius: i % 2 ? "13px 26px 13px 26px" : "26px 13px 26px 13px",
                   border: `2px solid ${C.line}`,
-                  animationDelay: `${Math.min(i, 12) * 40}ms`,
+                  animationDelay: `${Math.min(i, 6) * 18}ms`,
                 }}
               >
                 <MemberDot

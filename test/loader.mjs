@@ -33,6 +33,11 @@ registerHooks({
     const found = base && locate(base);
     if (found) return { url: pathToFileURL(found).href, shortCircuit: true };
 
+    // Next の入口（next/server など）は、Node からは拡張子つきでないと見つからない
+    if (/^next\/(server|headers|navigation|cache)$/.test(specifier)) {
+      return nextResolve(`${specifier}.js`, context);
+    }
+
     return nextResolve(specifier, context);
   },
 });

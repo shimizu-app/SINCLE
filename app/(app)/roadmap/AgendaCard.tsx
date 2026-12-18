@@ -95,7 +95,7 @@ export function AgendaCard({
       style={{
         borderRadius: index % 2 ? "28px 14px 28px 14px" : "14px 28px 14px 28px",
         border: `2.5px solid ${state === "decided" ? C.line : C[sc.color]}`,
-        animationDelay: `${Math.min(index, 8) * 40}ms`,
+        animationDelay: `${Math.min(index, 6) * 18}ms`,
       }}
     >
       {/* ── 議題 ── */}

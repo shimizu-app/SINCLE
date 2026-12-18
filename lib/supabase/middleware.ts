@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/types/supabase";
 import { SUPABASE_URL, SUPABASE_KEY, checkSupabaseEnv, supabaseEnvMessage } from "./env";
 import { isOutage } from "@/lib/auth-errors";
+import { verifiedUser } from "./verified";
 
 /** 未ログインでも通す入口 */
 const PUBLIC_PREFIXES = [
@@ -23,8 +24,9 @@ function isPublic(pathname: string) {
 
 /**
  * セッションの更新。
- * Supabase のトークンは短命なので、毎リクエストで
- * getUser() を呼んで更新し、新しい Cookie を返す。
+ * Supabase のトークンは短命なので、毎リクエストで確かめて、
+ * 切れていれば取り直し、新しい Cookie を返す。
+ * 確かめるのは手元で（署名の検証）。毎回 Supabase に問い合わせると、その往復ぶん遅くなる。
  */
 export async function updateSession(request: NextRequest) {
   // 環境変数が無いまま進むと middleware ごと落ちて、
@@ -55,12 +57,9 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // getSession ではなく getUser を使う。
-  // Cookie の中身は改ざんできるが、getUser は必ずサーバーに問い合わせる。
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  // Cookie の中身は改ざんできるので、そのまま信じない（getSession だけでは駄目）。
+  // トークンの署名を公開鍵で確かめる。合わなければ未ログインとして扱う。
+  const { user, error } = await verifiedUser(supabase);
 
   // 「ログインしていない」と「Supabase に繋がらない」を混ぜないこと。
   // 混ぜると、繋がらないだけの人まで /auth へ飛ばしてしまい、

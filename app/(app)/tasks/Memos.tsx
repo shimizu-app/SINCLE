@@ -77,7 +77,7 @@ export function Memos({ memos }: { memos: MemoRow[] }) {
               background: SOFT[memo.color as keyof typeof SOFT] ?? SOFT.yellow,
               borderRadius: i % 2 ? "11px 22px 11px 22px" : "22px 11px 22px 11px",
               border: `2px solid ${memo.pinned ? C.orange : C.line}`,
-              animationDelay: `${Math.min(i, 10) * 40}ms`,
+              animationDelay: `${Math.min(i, 6) * 18}ms`,
             }}
           >
             <p className="text-xs font-bold leading-relaxed break-words whitespace-pre-wrap flex-1">

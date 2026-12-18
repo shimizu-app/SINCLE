@@ -175,7 +175,7 @@ export function Timeline({
             const d = new Date(item.at);
             return (
               <div key={`${item.kind}-${item.id}`} className="flex gap-3 relative anim-item"
-                   style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
+                   style={{ animationDelay: `${Math.min(i, 6) * 18}ms` }}>
                 {/* 縦線 */}
                 <div className="flex flex-col items-center shrink-0">
                   <ShapeIcon shape={look.shape} color={look.color} size={26} />
